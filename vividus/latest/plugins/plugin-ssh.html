@@ -1060,7 +1060,7 @@ The parameters marked with <strong>bold</strong> are mandatory.
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>get remote-path</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Download file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Download a text file and return its content as a UTF-8 string</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ls [path]</code></p></td>
@@ -1128,7 +1128,7 @@ commands remotely and saves the result of the commands to the variable.</p>
 <div class="ulist">
 <ul>
 <li>
-<p><code>get remote-path</code></p>
+<p><code>get remote-path</code> — file content decoded as UTF-8 (not suitable for binary files; use <a href="#_copy_a_remote_file_via_sftp">Copy a remote file via SFTP</a> to save bytes to a local path)</p>
 </li>
 <li>
 <p><code>ls [path]</code></p>
@@ -1220,6 +1220,38 @@ local file to the remote destination.</p>
 <div class="title">Example 7. Copy a file via SFTP</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">When I copy local file located at `local-file.txt` to path `remote-file.txt` on my-host over SFTP</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_copy_a_remote_file_via_sftp"><a class="anchor" href="#_copy_a_remote_file_via_sftp"></a>Copy a remote file via SFTP</h3>
+<div class="paragraph">
+<p>Retrieves SSH connection parameters by key, opens SSH session and copies the
+remote file to the local destination. The file is transferred as raw bytes, so
+the step is suitable for binary files.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">When I copy remote file located at `$remotePath` to local file at `$localPath` on $connectionKey over SFTP</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>$remotePath</code> - The remote file path.</p>
+</li>
+<li>
+<p><code>$localPath</code> - The local file destination.</p>
+</li>
+<li>
+<p><code>$connectionKey</code> - The SSH connection key matching any of configured ones.</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="title">Example 8. Copy a remote file via SFTP</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">When I copy remote file located at `remote-file.bin` to local file at `local-file.bin` on my-host over SFTP</code></pre>
 </div>
 </div>
 </div>
