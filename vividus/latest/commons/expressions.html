@@ -16345,6 +16345,16 @@ Examples:
 Then `1-2-3` is = `#{evalGroovy(return listOfMaps.collect{it['key']}.sort().join('-'))}`</code></pre>
 </div>
 </div>
+<div class="listingblock">
+<div class="title">Example 14. Get the number of rows in a table stored in a variable</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">When I initialize Scenario variable `users` with values:
+|name |
+|Alice|
+|Bob  |
+Then `2` is = `#{evalGroovy(return users.size())}`</code></pre>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -16374,7 +16384,7 @@ Null expression can only be evaluated separately. Strings or other expressions w
 </table>
 </div>
 <div class="listingblock">
-<div class="title">Example 14. Validation of JSON element with <code>null</code> value</div>
+<div class="title">Example 15. Validation of JSON element with <code>null</code> value</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">Given I initialize scenario variable `json` with value `
 {
