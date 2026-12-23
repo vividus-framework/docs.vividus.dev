@@ -2089,6 +2089,70 @@ EOD</code></pre>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_logging"><a class="anchor" href="#_logging"></a>Logging</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>VIVIDUS uses <a href="https://logging.apache.org/log4j/2.x/">Log4j 2</a> for logging. On start-up the engine scans the classpath for
+all resources whose name matches the <code>log4j2-vividus*.xml</code> pattern, i.e. the core file <code>log4j2-vividus.xml</code> together with
+the files contributed by the plugins, and configures Log4j 2 with the combined set of these files.</p>
+</div>
+<div class="paragraph">
+<p>The core configuration writes logs to the console and to the <code>output/logs/log4j.log</code> file (rotated once it reaches 10 MB),
+sets the root logger to <code>INFO</code> level, and enables <code>DEBUG</code> level for the <code>org.vividus</code> logger.</p>
+</div>
+<div class="sect2">
+<h3 id="_configure_log_levels"><a class="anchor" href="#_configure_log_levels"></a>Configure log levels</h3>
+<div class="paragraph">
+<p>To change the log level of any logger, add a file matching the <code>log4j2-vividus*.xml</code> pattern to the test project
+resources (e.g. <code>src/main/resources/log4j2-vividus-custom.xml</code>). The file is picked up automatically and merged with
+the existing configuration, so it is enough to declare only the loggers whose level should be changed.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example 17. Enable <code>DEBUG</code> level for the given logger</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Configuration&gt;
+    &lt;Loggers&gt;
+        &lt;Logger name="org.vividus.selenium" level="DEBUG" /&gt;
+    &lt;/Loggers&gt;
+&lt;/Configuration&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To enable <code>DEBUG</code> level for the entire <code>org.vividus</code> namespace at once, use the following configuration:</p>
+</div>
+<div class="listingblock">
+<div class="title">Example 18. Enable <code>DEBUG</code> level for all VIVIDUS loggers</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Configuration&gt;
+    &lt;Loggers&gt;
+        &lt;Logger name="org.vividus" level="DEBUG" /&gt;
+    &lt;/Loggers&gt;
+&lt;/Configuration&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The names of the loggers correspond to the fully qualified names of the classes producing the log entries, e.g. the
+logger for the class <code>org.vividus.selenium.WebDriverFactory</code> is <code>org.vividus.selenium.WebDriverFactory</code>.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+The same configuration can be provided by copying the core <code>log4j2-vividus.xml</code> file into the test project resources
+and editing the required logger levels in place.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_composite_steps"><a class="anchor" href="#_composite_steps"></a>Composite steps</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -2101,7 +2165,7 @@ EOD</code></pre>
 <li>
 <p>Define composite step in <code>*.steps</code> file, e.g. <code>steps/ui/my-app.steps</code>:</p>
 <div class="listingblock">
-<div class="title">Example 17. Composite step definition</div>
+<div class="title">Example 19. Composite step definition</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">Composite: When I login with username `$username` and password `$password`
 When I enter `&lt;username&gt;` in field located by `id(username)`
@@ -2113,7 +2177,7 @@ When I click on element located by `id(signInButton)`</code></pre>
 <li>
 <p>Configure paths to files with custom steps:</p>
 <div class="listingblock">
-<div class="title">Example 18. Composite steps paths configuration</div>
+<div class="title">Example 20. Composite steps paths configuration</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">engine.composite-paths=steps/ui/*.steps</code></pre>
 </div>
@@ -2122,7 +2186,7 @@ When I click on element located by `id(signInButton)`</code></pre>
 <li>
 <p>Use your step in the story:</p>
 <div class="listingblock">
-<div class="title">Example 19. Composite step usage example</div>
+<div class="title">Example 21. Composite step usage example</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">Scenario: Verify login
 Given I am on main application page
@@ -2160,7 +2224,7 @@ Users are allowed to use composite steps in composite step definition.
 <li>
 <p>Select a step you want to create alias for, as an example let&#8217;s take the following step:</p>
 <div class="listingblock">
-<div class="title">Example 20. VIVIDUS step</div>
+<div class="title">Example 22. VIVIDUS step</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-gherkin hljs" data-lang="gherkin">When I hover mouse over element located `$locator`</code></pre>
 </div>
@@ -2169,7 +2233,7 @@ Users are allowed to use composite steps in composite step definition.
 <li>
 <p>Create a new JSON file (for example, <code>aliases/aliases.json</code>) and put the following content with one or more aliases:</p>
 <div class="listingblock">
-<div class="title">Example 21. aliases/aliases.json</div>
+<div class="title">Example 23. aliases/aliases.json</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">[
     {
