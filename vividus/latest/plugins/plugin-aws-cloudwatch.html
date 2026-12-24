@@ -706,7 +706,7 @@ the configuration files for the used IDE and then refresh the project in the use
 <div class="sect2">
 <h3 id="_authentication"><a class="anchor" href="#_authentication"></a>Authentication</h3>
 <div class="paragraph">
-<p>The plugin attempts to find AWS credentials by using <a href="https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/credentials.html#credentials-default">the default credential provider chain</a>. The provider chain looks for credentials using the provided below options one by one starting from the top. If credentials are found at some point, the search stops and further options are not evaluated.</p>
+<p>The plugin attempts to find AWS credentials by using <a href="https://docs.aws.amazon.com/sdk-for-java/v2/developer-guide/credentials-chain.html#credentials-default">the default credential provider chain</a>. The provider chain looks for credentials using the provided below options one by one starting from the top. If credentials are found at some point, the search stops and further options are not evaluated.</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -714,10 +714,10 @@ the configuration files for the used IDE and then refresh the project in the use
 <p>The AWS credentials scoped to either current scenario or story (configured via the <a href="aws.html#_configure_authentication" class="xref page">corresponding step</a>).</p>
 </li>
 <li>
-<p>Environment variables: <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code> (the optional variable for session token is <code>AWS_SESSION_TOKEN</code>).</p>
+<p>The properties: <code>system.aws.accessKeyId</code> and <code>system.aws.secretAccessKey</code> (the optional property for session token is <code>system.aws.sessionToken</code>).</p>
 </li>
 <li>
-<p>The properties: <code>system.aws.accessKeyId</code> and <code>system.aws.secretKey</code> (the optional property for session token is <code>system.aws.sessionToken</code>).</p>
+<p>Environment variables: <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code> (the optional variable for session token is <code>AWS_SESSION_TOKEN</code>).</p>
 </li>
 <li>
 <p>Web Identity Token credentials from the environment or container.</p>
@@ -737,21 +737,21 @@ the configuration files for the used IDE and then refresh the project in the use
 </ol>
 </div>
 <div class="paragraph">
-<p>See the official <a href="https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/credentials.html#credentials-default">"Working with AWS Credentials"</a> guide to get more details.</p>
+<p>See the official <a href="https://docs.aws.amazon.com/sdk-for-java/v2/developer-guide/credentials-chain.html#credentials-default">"Working with AWS Credentials"</a> guide to get more details.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_region_selection"><a class="anchor" href="#_region_selection"></a>Region Selection</h3>
 <div class="paragraph">
-<p>The plugin attempts to find AWS region by using <a href="https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/java-dg-region-selection.html#default-region-provider-chain">the default region provider chain</a>. The provider chain looks for a region using the provided below options one by one starting from the top. If region is found at some point, the search stops and further options are not evaluated.</p>
+<p>The plugin attempts to find AWS region by using <a href="https://docs.aws.amazon.com/sdk-for-java/v2/developer-guide/region-selection.html#automatically-determine-the-aws-region-from-the-environment">the default region provider chain</a>. The provider chain looks for a region using the provided below options one by one starting from the top. If region is found at some point, the search stops and further options are not evaluated.</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Environment variable: <code>AWS_REGION</code>.</p>
+<p>The property: <code>system.aws.region</code>.</p>
 </li>
 <li>
-<p>The property: <code>system.aws.region</code>.</p>
+<p>Environment variable: <code>AWS_REGION</code>.</p>
 </li>
 <li>
 <p>AWS shared configuration file (usually located at <code>~/.aws/config</code>).</p>
@@ -765,7 +765,7 @@ the configuration files for the used IDE and then refresh the project in the use
 </ol>
 </div>
 <div class="paragraph">
-<p>See the official <a href="https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/java-dg-region-selection.html">"AWS Region Selection"</a> guide to get more details.</p>
+<p>See the official <a href="https://docs.aws.amazon.com/sdk-for-java/v2/developer-guide/region-selection.html">"AWS Region Selection"</a> guide to get more details.</p>
 </div>
 </div>
 </div>
