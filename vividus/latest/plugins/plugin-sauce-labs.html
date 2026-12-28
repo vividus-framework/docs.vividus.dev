@@ -777,6 +777,9 @@ the configuration files for the used IDE and then refresh the project in the use
 <p><code>selenium.grid.platform-version</code></p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>Appium-specific capabilities must use the W3C <code>appium:</code> namespace, for example <code>selenium.grid.capabilities.appium\:app</code>.</p>
 </div></div></td>
 </tr>
 </tbody>
@@ -977,7 +980,7 @@ selenium.grid.appium-version=2.0.0
 selenium.grid.platform-version=16.2
 
 # https://docs.saucelabs.com/mobile-apps/app-storage/
-selenium.grid.capabilities.app=myapp.app</code></pre>
+selenium.grid.capabilities.appium\:app=myapp.app</code></pre>
 </div>
 </div>
 <div class="listingblock">
@@ -995,7 +998,7 @@ selenium.grid.appium-version=2.0.0
 selenium.grid.platform-version=13.0
 
 # https://docs.saucelabs.com/mobile-apps/app-storage/
-selenium.grid.capabilities.app=myapp.apk</code></pre>
+selenium.grid.capabilities.appium\:app=myapp.apk</code></pre>
 </div>
 </div>
 </div>
